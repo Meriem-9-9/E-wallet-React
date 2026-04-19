@@ -1333,9 +1333,9 @@ body.popup-open {
   padding: 36px;
 }
 
-.recharge-hidden {
+/* .recharge-hidden {
   display: none;
-}
+} */
 
 .recharge-visible {
   display: flex;

@@ -1,7 +1,7 @@
-export default function Recharge() {
+export default function Recharge({show,close,user,setUser}) {
   return (
     <>
-      <div className="recharge-overlay recharge-hidden" id="rechargePopup">
+      <div className={`recharge-overlay ${show ? "active" : ""}`} id="rechargePopup">
         <div className="recharge-content">
           <div className="recharge-header">
             <h2>Recharger le compte</h2>
@@ -13,7 +13,7 @@ export default function Recharge() {
           <div className="recharge-body">
             <form id="rechargeForm">
               <div className="form-group">
-                <label for="rechargeCard">Carte</label>
+                <label htmlFor="rechargeCard">Carte</label>
                 <select id="rechargeCard" name="rechargeCard" required>
                   <option value="" disabled selected>
                     Sélectionner une carte
@@ -22,7 +22,7 @@ export default function Recharge() {
               </div>
 
               <div className="form-group">
-                <label for="rechargeAmount">Montant</label>
+                <label htmlFor="rechargeAmount">Montant</label>
                 <input
                   type="number"
                   id="rechargeAmount"

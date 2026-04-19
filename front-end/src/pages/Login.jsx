@@ -1,8 +1,31 @@
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { useState } from "react";
+import { finduserbymail } from "../database/database";
 
-export default function Login() {
+export default function Login(props) {
+  const [email,setEmail]=useState("");
+  const [password,setPassword]=useState("");
+
+  const login = () => {
+    const user = finduserbymail(email,password);
+    setTimeout(()=>{
+      if(user){
+      props.setIsLoggedIn(true);
+      props.setUser(user);
+
+      sessionStorage.setItem("currentUser", JSON.stringify(user));
+    }
+    else{
+      alert("bad credentials");
+    }
+
+    },2000);
+
+  }
+
   return (
+    
     <>
       <Header />
 
@@ -21,6 +44,7 @@ export default function Login() {
                   id="mail"
                   type="email"
                   placeholder="Adresse e-mail"
+                  onChange={(e)=>setEmail(e.target.value)}
                   required
                 />
               </div>
@@ -29,6 +53,7 @@ export default function Login() {
                   id="password"
                   type="password"
                   placeholder="Mot de passe"
+                  onChange={(e)=>setPassword(e.target.value)}
                   required
                 />
                 <span id="display" className="toggle-password">
@@ -36,7 +61,7 @@ export default function Login() {
                 </span>
               </div>
               <p id="result"></p>
-              <button id="submitbtn" type="button" className="btn btn-primary">
+              <button id="submitbtn" type="button" className="btn btn-primary" onClick={login}>
                 Se connecter
               </button>
             </form>
